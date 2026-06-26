@@ -1,15 +1,13 @@
-baseURL : "https://suyog-ghimire.com.np/"
-languageCode : en-us
-title : "Suyog"
-theme : PaperMod
+baseURL: "https://suyog-ghimire.com.np/"
+languageCode: en-us
+title: "Suyog"
+theme: PaperMod
 
 params:
-
-
   math: true
   homeInfoParams:
     Title: "Suyog Ghimire"
-    Content: I'm a second-year Computer Engineering student at Institute of Engineering (IOE), Paschimanchal campus. I write blogs as a way to learn and document my journey. I'm especially curious about **multimodal AI**, **vision-language models**, and how machines can connect perception with understanding. Along the way, I also share thoughts on programming, machine learning, and anything else that sparks my interest.
+    Content: I'm a third-year Computer Engineering student at Institute of Engineering (IOE), Paschimanchal campus. I write blogs as a way to learn and document my journey. I'm especially curious about **multimodal AI**, **vision-language models**, and how machines can connect perception with understanding. Along the way, I also share thoughts on programming, machine learning, and anything else that sparks my interest.
 
   profileMode:
     enabled: false
@@ -21,8 +19,6 @@ params:
     - name: linkedin
       url: "https://www.linkedin.com/in/suyog-ghimire-63394a2b2/"
 
-
-       
   ShowBreadCrumbs: True
 
   ShowReadingTime: true
@@ -32,42 +28,41 @@ params:
   ShowPostNavLinks: true
 
   disableScrollToTop: false
-  showToc : true
-  ShowAuthor : true
-  enableSearch : true
-  
+  showToc: true
+  ShowAuthor: true
+  enableSearch: true
+
   assets:
-    favicon: "android-chrome-192x192.png"       # fallback for browser tab (.ico can be used if available)
-    favicon16x16: "android-chrome-192x192.png"  # scaled down by browser automatically
-    favicon32x32: "android-chrome-192x192.png"  # scaled down by browser automatically
+    favicon: "android-chrome-192x192.png" # fallback for browser tab (.ico can be used if available)
+    favicon16x16: "android-chrome-192x192.png" # scaled down by browser automatically
+    favicon32x32: "android-chrome-192x192.png" # scaled down by browser automatically
     apple_touch_icon: "android-chrome-512x512.png"
-    safari_pinned_tab: "android-chrome-512x512.png"  # works as a simple fallback
+    safari_pinned_tab: "android-chrome-512x512.png" # works as a simple fallback
     theme_color: "#ffffff"
     msapplication_TileColor: "#ffffff"
-  
- 
-menu :
+
+menu:
   main:
-     - identifier: home
-       name: Home
-       url: /
-       weight: 1
-     - identifier: blogs
-       name: Blogs
-       url: /posts/
-       weight: 10
-     - identifier: archives
-       name : Archives
-       url: /archives/
-       weight: 30
-     - identifier: docs
-       name: Resume
-       url: "https://drive.google.com/file/d/1dSxZsK8xPPDeFpjWan3aMsp-Ak6wfPVS/view"
-       weight: 30
-     - identifier: projects
-       name: Projects
-       url: /projects/
-       weight: 30
+    - identifier: home
+      name: Home
+      url: /
+      weight: 1
+    - identifier: blogs
+      name: Blogs
+      url: /posts/
+      weight: 10
+    - identifier: archives
+      name: Archives
+      url: /archives/
+      weight: 30
+    - identifier: docs
+      name: Resume
+      url: "https://drive.google.com/file/d/1dSxZsK8xPPDeFpjWan3aMsp-Ak6wfPVS/view"
+      weight: 30
+    - identifier: projects
+      name: Projects
+      url: /projects/
+      weight: 30
 markup:
   goldmark:
     renderer:
