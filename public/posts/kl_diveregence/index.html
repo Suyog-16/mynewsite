@@ -7,10 +7,14 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Cross Entropy and KL Divergence: Quantifying Differences Between Distributions | Suyog</title>
 <meta name="keywords" content="">
-<meta name="description" content="Cross Entropy and KL Divergence: Quantifying Differences Between Distributions - Suyog">
+<meta name="description" content="Understanding why modern machine learning models optimize cross entropy and how KL divergence comes into play.
+Introduction Probability distributions are essential to machine learning. Whether we are building a classifier, language model, or generative model, the objective is the same:
+Making the predicted probability distribution as close as possible to the true distribution.
+But we can&rsquo;t just subtract the probabilities and find loss/error so,we ask
+How do we measure the difference between two probability distributions?">
 <meta name="author" content="Suyog Ghimire">
 <link rel="canonical" href="http://localhost:1313/posts/kl_diveregence/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.a85726459b6c5af41f60d56c1cfc12131a34a2d94617d23337a1f49208d81df8.css" integrity="sha256-qFcmRZtsWvQfYNVsHPwSExo0otlGF9IzN6H0kgjYHfg=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.c39257a31cb03a306da5e69bcda9dca8f566e36021859275c0a5658f0776f87c.css" integrity="sha256-w5JXoxywOjBtpeabzancqPVm42AhhZJ1wKVljwd2&#43;Hw=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/android-chrome-192x192.png">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/android-chrome-192x192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/android-chrome-192x192.png">
@@ -55,7 +59,9 @@
         }
 
     </style>
-</noscript><script type="text/javascript" async
+</noscript><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet"><script type="text/javascript" async
   src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
 </script>
 
@@ -117,6 +123,11 @@
         </div>
         <ul id="menu">
             <li>
+                <a href="http://localhost:1313/" title="Home">
+                    <span>Home</span>
+                </a>
+            </li>
+            <li>
                 <a href="http://localhost:1313/posts/" title="Blogs">
                     <span>Blogs</span>
                 </a>
@@ -153,20 +164,405 @@
     <h1 class="post-title entry-hint-parent">
       Cross Entropy and KL Divergence: Quantifying Differences Between Distributions
     </h1>
-    <div class="post-meta">0 min&nbsp;·&nbsp;Suyog Ghimire
+    <div class="post-meta"><span title='2026-02-03 21:13:03 +0545 +0545'>February 3, 2026</span>&nbsp;·&nbsp;6 min&nbsp;·&nbsp;Suyog Ghimire
 
 </div>
-  </header> 
+  </header> <div class="toc">
+    <details >
+        <summary accesskey="c" title="(Alt + C)">
+            <span class="details">Table of Contents</span>
+        </summary>
 
+        <div class="inner"><ul>
+                <li>
+                    <a href="#introduction" aria-label="Introduction">Introduction</a></li>
+                <li>
+                    <a href="#probability-distributions" aria-label="Probability Distributions">Probability Distributions</a></li>
+                <li>
+                    <a href="#entropy" aria-label="Entropy">Entropy</a><ul>
+                        
+                <li>
+                    <a href="#intuition" aria-label="Intuition">Intuition</a><ul>
+                        
+                <li>
+                    <a href="#case-1" aria-label="Case 1">Case 1</a></li>
+                <li>
+                    <a href="#case-2" aria-label="Case 2">Case 2</a></li></ul>
+                </li>
+                <li>
+                    <a href="#why-the-term--pxlog-px" aria-label="Why the term $-P(x)\log P(x)$?">Why the term $-P(x)\log P(x)$?</a></li></ul>
+                </li>
+                <li>
+                    <a href="#cross-entropy" aria-label="Cross Entropy">Cross Entropy</a><ul>
+                        
+                <li>
+                    <a href="#important-observation" aria-label="Important Observation">Important Observation</a></li></ul>
+                </li>
+                <li>
+                    <a href="#example-calculation" aria-label="Example Calculation">Example Calculation</a></li>
+                <li>
+                    <a href="#why-does-cross-entropy-penalize-wrong-predictions" aria-label="Why Does Cross Entropy Penalize Wrong Predictions?">Why Does Cross Entropy Penalize Wrong Predictions?</a></li>
+                <li>
+                    <a href="#kl-divergence" aria-label="KL Divergence">KL Divergence</a><ul>
+                        
+                <li>
+                    <a href="#simplified-interpretation" aria-label="Simplified Interpretation">Simplified Interpretation</a></li></ul>
+                </li>
+                <li>
+                    <a href="#relationship-between-entropy-and-cross-entropy" aria-label="Relationship Between Entropy and Cross Entropy">Relationship Between Entropy and Cross Entropy</a></li>
+                <li>
+                    <a href="#why-deep-learning-uses-cross-entropy" aria-label="Why Deep Learning Uses Cross Entropy">Why Deep Learning Uses Cross Entropy</a></li>
+                <li>
+                    <a href="#one-hot-labels" aria-label="One-Hot Labels">One-Hot Labels</a></li>
+                <li>
+                    <a href="#geometric-interpretation" aria-label="Geometric Interpretation">Geometric Interpretation</a></li>
+                <li>
+                    <a href="#conclusion" aria-label="Conclusion">Conclusion</a>
+                </li>
+            </ul>
+        </div>
+    </details>
+</div>
+
+  <div class="post-content"><blockquote>
+<p>Understanding why modern machine learning models optimize cross entropy and how KL divergence comes into play.</p>
+</blockquote>
+<hr>
+<h1 id="introduction">Introduction<a hidden class="anchor" aria-hidden="true" href="#introduction">#</a></h1>
+<p>Probability distributions are essential to machine learning. Whether we are building a classifier, language model, or generative model, the objective is the same:</p>
+<blockquote>
+<p><strong>Making the predicted probability distribution as close as possible to the true distribution.</strong></p>
+</blockquote>
+<p>But we can&rsquo;t just subtract the probabilities and find loss/error so,we ask</p>
+<blockquote>
+<p><strong>How do we measure the difference between two probability distributions?</strong></p>
+</blockquote>
+<p>Two of the most fundamental concepts used for this purpose are:</p>
+<ul>
+<li><strong>Cross Entropy</strong></li>
+<li><strong>Kullback-Leibler (KL) Divergence</strong></li>
+</ul>
+<p>Although they appear together, they sightly different.</p>
+<ul>
+<li><strong>Cross Entropy</strong> measures how many bits are required to encode data from one distribution using another.</li>
+<li><strong>KL Divergence</strong> measures the <em>extra information</em> lost when one distribution approximates another distribution.</li>
+</ul>
+<p>Understanding these will make it clear why we use <strong>cross entropy loss</strong> in most of the classification problems.</p>
+<h1 id="probability-distributions">Probability Distributions<a hidden class="anchor" aria-hidden="true" href="#probability-distributions">#</a></h1>
+<p>Suppose we have two distributions which shows what we might get during classification problem.</p>
+<ul>
+<li>
+<p>True distribution : $P(x)$</p>
+</li>
+<li>
+<p>Predicted distribution: $Q(x)$</p>
+</li>
+</ul>
+<p>Example:</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>$P(x)$</th>
+<th>$Q(x)$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cat</td>
+<td>1.0</td>
+<td>0.8</td>
+</tr>
+<tr>
+<td>Dog</td>
+<td>0.0</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>Bird</td>
+<td>0.0</td>
+<td>0.1</td>
+</tr>
+</tbody>
+</table>
+<p>The model predicts:</p>
+<p>$$
+Q = [0.8, 0.1, 0.1]
+$$</p>
+<p>while reality is</p>
+<p>$$
+P = [1, 0, 0].
+$$</p>
+<p>Our end goal is :</p>
+<p>$$
+Q \approx P.
+$$</p>
+<p><img src="/images/KL/two_distri.png" alt="Description" 
+style="width: 100%; height: 90%; object-fit: cover; border-radius: 8px;">
+<em>Credit: <a href="">Author</a>.</em></p>
+<center><i>Comparison of true distribution P and model's prediction distribution Q</i> </center>
+<br>
+<p>So the question we ask is :</p>
+<blockquote>
+<p><strong>How close are these two distributions? and how do we measure closeness in this scenario</strong></p>
+</blockquote>
+<h1 id="entropy">Entropy<a hidden class="anchor" aria-hidden="true" href="#entropy">#</a></h1>
+<p>Before understanding cross entropy, we first understand <strong>entropy</strong>.</p>
+<p>Entropy measures the uncertainty of a probability distribution.</p>
+<p>Mathematically,</p>
+<p>$$
+H(P) = -\sum_x P(x)\log P(x)
+$$</p>
+<h2 id="intuition">Intuition<a hidden class="anchor" aria-hidden="true" href="#intuition">#</a></h2>
+<p>Imagine guessing tomorrow&rsquo;s weather.</p>
+<h3 id="case-1">Case 1<a hidden class="anchor" aria-hidden="true" href="#case-1">#</a></h3>
+<p>If it always rains.</p>
+<p>$$
+P(rain) = 1
+$$</p>
+<p>No uncertainty or randomness.</p>
+<p>Entropy becomes zero</p>
+<p>$$
+H(P) = 0
+$$</p>
+<h3 id="case-2">Case 2<a hidden class="anchor" aria-hidden="true" href="#case-2">#</a></h3>
+<p>Rain and sunshine are equally likely.</p>
+<p>$$
+P = [0.5, 0.5]
+$$</p>
+<p>Now predicting becomes harder.</p>
+<p>Entropy increases or you could say randomness increases<br>
+Visually,</p>
+<p><img src="/images/KL/entropy.png" alt="Description" 
+style="width: 100%; height: auto; object-fit: cover; border-radius: 8px;">
+<em>Credit: <a href="">Author</a>.</em></p>
+<center><i> Entropy Increases as the Probability Distribution Becomes More Uniform</i> </center>
+<br>
+<p>Entropy is simply the <strong>average amount of information</strong> needed to describe outcomes drawn from $P$.</p>
+<h2 id="why-the-term--pxlog-px">Why the term $-P(x)\log P(x)$?<a hidden class="anchor" aria-hidden="true" href="#why-the-term--pxlog-px">#</a></h2>
+<p>When we look at the fourmula for cross-entropy is looks unusal, why are we multiplying the probability of event to its logarithm?
+<br></p>
+<p>The answer lies in the amount of information carried by that event, the event which is very likely doesn&rsquo;t provide much new information because its certain, but an rare event are more suprising and carry more information.</p>
+<p>The expression $-P(x)\log P(x)$ represents the contribution of single outcome to the total entropy.</p>
+<p><img src="/images/KL/entropy_curve.jpeg" alt="Description" 
+style="width: 100%; height: auto; object-fit: cover; border-radius: 8px;">
+<em>Credit: <a href="">Author</a>.</em></p>
+<center><i> Logarithm measure the information carried</i> </center>
+<br>
+<h1 id="cross-entropy">Cross Entropy<a hidden class="anchor" aria-hidden="true" href="#cross-entropy">#</a></h1>
+<p>Suppose the true distribution is : $P$</p>
+<p>but we encode the data assuming another distribution: $Q$</p>
+<p>The average encoding cost becomes</p>
+<p>$$
+H(P, Q) = -\sum_x P(x)\log Q(x)
+$$</p>
+<p>This is called <strong>Cross Entropy</strong>.</p>
+<h2 id="important-observation">Important Observation<a hidden class="anchor" aria-hidden="true" href="#important-observation">#</a></h2>
+<p>Notice something interesting.</p>
+<p>The true probabilities $P(x)$ are outside the logarithm.</p>
+<p>Only $Q(x)$ appears inside the logarithm.</p>
+<p>This means:</p>
+<blockquote>
+<p>We average over the true distribution while evaluating the confidence of the predicted distribution.</p>
+</blockquote>
+<hr>
+<h1 id="example-calculation">Example Calculation<a hidden class="anchor" aria-hidden="true" href="#example-calculation">#</a></h1>
+<p>Suppose</p>
+<p>$$
+P = [1, 0]
+$$</p>
+<p>and</p>
+<p>$$
+Q = [0.8, 0.2].
+$$</p>
+<p>Cross entropy becomes</p>
+<p>$$
+H(P, Q) = -(1)\log(0.8)
+$$</p>
+<p>Now,</p>
+<p>$$
+H(P, Q) \approx 0.223
+$$</p>
+<p>If instead</p>
+<p>$$
+Q = [0.99, 0.01]
+$$</p>
+<p>then</p>
+<p>$$
+H(P, Q) = -\log(0.99)
+$$</p>
+<p>which gives</p>
+<p>$$
+H(P, Q) \approx 0.010.
+$$</p>
+<p>The loss decreases because predictions become more accurate.</p>
+<hr>
+<h1 id="why-does-cross-entropy-penalize-wrong-predictions">Why Does Cross Entropy Penalize Wrong Predictions?<a hidden class="anchor" aria-hidden="true" href="#why-does-cross-entropy-penalize-wrong-predictions">#</a></h1>
+<p>Consider binary classification problem. Let&rsquo;s say the correct prediction is Yes/Okay or in binary terms &ldquo;1&rdquo;</p>
+<p>Correct prediction would be :</p>
+<p>$$
+Q = 0.99
+$$</p>
+<p>Calculating Loss:</p>
+<p>$$
+-\log(0.99) \approx 0.01
+$$</p>
+<p>Now for wrong prediction:</p>
+<p>$$
+Q = 0.01
+$$</p>
+<p>Loss:</p>
+<p>$$
+-\log(0.01) \approx 4.60
+$$</p>
+<p>Notice the how sharply the loss increases.The logarithm heavily penalizes confident mistakes, which is what we want from our loss function</p>
+<h1 id="kl-divergence">KL Divergence<a hidden class="anchor" aria-hidden="true" href="#kl-divergence">#</a></h1>
+<p>Cross entropy alone does not tell us how much worse our prediction is than the true distribution.</p>
+<p>That is where <strong>KL Divergence</strong> comes in.</p>
+<p>It is defined as</p>
+<p>$$
+D_{KL}(P | Q) = \sum_x P(x)\log \frac{P(x)}{Q(x)}
+$$</p>
+<p>This measures how much information is lost when $Q$ approximates $P$.</p>
+<h2 id="simplified-interpretation">Simplified Interpretation<a hidden class="anchor" aria-hidden="true" href="#simplified-interpretation">#</a></h2>
+<p>Imagine having:</p>
+<ul>
+<li>the <strong>correct map</strong></li>
+<li>an <strong>approximate map</strong></li>
+</ul>
+<p>KL divergence measures how much additional information is needed because your map is imperfect.</p>
+<p>Smaller values mean the approximation is better.</p>
+<p><strong>Note</strong> : KL Divergence is directional, meaning</p>
+<p>$$
+D_{KL}(P | Q) \neq D_{KL}(Q | P)
+$$</p>
+<p><img src="/images/KL/KL_directional.jpeg" alt="Description" 
+style="width: 100%; height: auto; object-fit: cover; border-radius: 8px;">
+<em>Credit: <a href="">Author</a>.</em></p>
+<center><i> Directionality of KL divergence </i> </center>
+<br>
+<h1 id="relationship-between-entropy-and-cross-entropy">Relationship Between Entropy and Cross Entropy<a hidden class="anchor" aria-hidden="true" href="#relationship-between-entropy-and-cross-entropy">#</a></h1>
+<p>Expanding KL divergence:</p>
+<p>$$
+D_{KL}(P | Q) = \sum_x P(x)\log \frac{P(x)}{Q(x)}
+$$</p>
+<p>Using product rule of logarithms,</p>
+<p>$$
+\log \frac{a}{b} = \log a - \log b,
+$$</p>
+<p>we obtain</p>
+<p>$$
+D_{KL}(P | Q) = \sum_x P(x)\log P(x) - \sum_x P(x)\log Q(x)
+$$</p>
+<p>Recognizing the entropy terms,</p>
+<p>$$
+D_{KL}(P | Q) = H(P, Q) - H(P)
+$$</p>
+<p>Therefore,</p>
+<p>$$
+H(P, Q) = H(P) + D_{KL}(P | Q)
+$$</p>
+<p>This is one of the most important identities in information theory.</p>
+<h1 id="why-deep-learning-uses-cross-entropy">Why Deep Learning Uses Cross Entropy<a hidden class="anchor" aria-hidden="true" href="#why-deep-learning-uses-cross-entropy">#</a></h1>
+<p>During supervised learning, the dataset with labels is fixed.</p>
+<p>Therefore,</p>
+<p>$$
+H(P)
+$$</p>
+<p>is constant.</p>
+<p>So,</p>
+<p>$$
+H(P, Q) = H(P) + D_{KL}(P | Q),
+$$</p>
+<p><strong>So ,minimizing cross entropy is equivalent to minimizing KL divergence because the entropy term is constant.</strong></p>
+<p>Mathematically,</p>
+<p>$$
+\arg\min_Q H(P, Q) = \arg\min_Q D_{KL}(P | Q).
+$$</p>
+<p>Thus, optimizing cross entropy help push the predicted distribution closer to the true distribution.</p>
+<h1 id="one-hot-labels">One-Hot Labels<a hidden class="anchor" aria-hidden="true" href="#one-hot-labels">#</a></h1>
+<p>In classification, labels are usually one-hot encoded. O for No and 1 for Yes.</p>
+<p>Example:</p>
+<p>True class:</p>
+<p>$$
+P = [0, 1, 0]
+$$</p>
+<p>Prediction:</p>
+<p>$$
+Q = [0.2, 0.7, 0.1]
+$$</p>
+<p>Cross entropy becomes</p>
+<p>$$
+-\left(
+0\log 0.2
++
+1\log 0.7
++
+0\log 0.1
+\right)
+$$</p>
+<p>Only the correct class remains:</p>
+<p>$$
+-\log 0.7
+$$</p>
+<p>This explains why cross entropy loss for classification is commonly written as</p>
+<p>$$
+L = -\log(p_{\text{correct}})
+$$</p>
+<p>where $p_{\text{correct}}$ is the predicted probability assigned to the true class.</p>
+<h1 id="geometric-interpretation">Geometric Interpretation<a hidden class="anchor" aria-hidden="true" href="#geometric-interpretation">#</a></h1>
+<p>Imagine every probability distribution as a point in a high-dimensional space.</p>
+<ul>
+<li>Entropy describes the uncertainty of one point.</li>
+<li>Cross entropy measures how well one point explains another.</li>
+<li>KL divergence measures the gap between them.</li>
+</ul>
+<p>As training progresses, the predicted distribution</p>
+<p>$$
+Q
+$$</p>
+<p>moves closer to</p>
+<p>$$
+P.
+$$</p>
+<p>Eventually,</p>
+<p>$$
+Q = P
+$$</p>
+<p>and</p>
+<p>$$
+D_{KL}(P | Q) = 0.
+$$</p>
+<p>At this point,</p>
+<p>$$
+H(P, Q) = H(P),
+$$</p>
+<p>meaning there is no additional information cost from using the predicted distribution.</p>
+<h1 id="conclusion">Conclusion<a hidden class="anchor" aria-hidden="true" href="#conclusion">#</a></h1>
+<p>Entropy, cross entropy, and KL divergence are fundamental to machine learning optimization.</p>
+<ul>
+<li><strong>Entropy</strong> measures uncertainty within a distribution.</li>
+<li><strong>Cross entropy</strong> measures how well a predicted distribution models the true one.</li>
+<li><strong>KL divergence</strong> quantifies the additional information lost due to approximation.</li>
+</ul>
+<p>They relate by,</p>
+<p>$$
+H(P, Q) = H(P) + D_{KL}(P | Q),
+$$</p>
+<p>This explains why minimizing cross entropy is same as minimizing the KL divergence when true distribution $P$ is constant, this help explain the principles of training neural networks, language models and countless other probabilistic models.</p>
+<p>Ultimately, improvement in model&rsquo;s prediction can be seen as reducing the information gap between what model believes $Q$ and how world actually behaves $P$</p>
+
+
+  </div>
 
   <footer class="post-footer">
     <ul class="post-tags">
     </ul>
 <nav class="paginav">
-  <a class="prev" href="http://localhost:1313/posts/resnets/">
-    <span class="title">« </span>
+  <a class="next" href="http://localhost:1313/posts/transformer/">
+    <span class="title"> »</span>
     <br>
-    <span>ResNets Explained - Solving Deep Network Degradation with Residual Learning</span>
+    <span>Understanding Transformer Architecture from First Principles: A Detailed Exploration</span>
   </a>
 </nav>
 
