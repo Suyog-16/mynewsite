@@ -6,7 +6,7 @@
     <description>Recent content in PyTorch on Suyog</description>
     <generator>Hugo -- 0.125.7</generator>
     <language>en-us</language>
-    <lastBuildDate>Mon, 30 Mar 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/tags/pytorch/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Retinal Vessel Segmentation with U-Net</title>
@@ -21,6 +21,13 @@
       <pubDate>Mon, 30 Mar 2026 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/projects/rsicd-image-captioning/</guid>
       <description>An encoder-decoder image captioning study on RSICD comparing CNN+LSTM and CNN+Transformer approaches for satellite imagery understanding.</description>
+    </item>
+    <item>
+      <title>Fine-Grained Dress Retrieval with CLIP &amp; Cross-Attention</title>
+      <link>http://localhost:1313/projects/fine-grained-retrieval-clip/</link>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/fine-grained-retrieval-clip/</guid>
+      <description>Two-stage text-to-image dress retrieval combining CLIP (ViT-B/32) coarse search with a Cross-Attention reranker.</description>
     </item>
   </channel>
 </rss>

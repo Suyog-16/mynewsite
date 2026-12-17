@@ -9,7 +9,7 @@ params:
     - posts
   homeInfoParams:
     Title: "Suyog Ghimire"
-    Content: I'm a third-year Computer Engineering student at Institute of Engineering (IOE), Paschimanchal campus. I write blogs as a way to learn and document my journey. I'm especially curious about **multimodal AI**, **vision-language models**, and how machines can connect perception with understanding. Along the way, I also share thoughts on programming, machine learning, and anything else that sparks my interest.
+    Content: I'm a third-year Computer Engineering student at Institute of Engineering (IOE), Paschimanchal campus. I write blogs as a way to learn and document my journey. I'm especially curious about **multimodal AI**, **computer vision**, and how machines can connect perception with understanding. Along the way, I also share thoughts on programming, machine learning, and anything else that sparks my interest.
 
   profileMode:
     enabled: false
@@ -59,7 +59,7 @@ menu:
       weight: 30
     - identifier: docs
       name: Resume
-      url: "https://drive.google.com/file/d/1dSxZsK8xPPDeFpjWan3aMsp-Ak6wfPVS/view"
+      url: ""
       weight: 30
     - identifier: projects
       name: Projects
